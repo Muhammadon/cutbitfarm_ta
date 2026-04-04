@@ -20,7 +20,11 @@ namespace Cutbitfarm.Controllers
 
         public IActionResult Index()
         {
-            var products = _context.Products.ToList();
+            // var products = _context.Products.ToList();
+            var products = _context.Products
+            .OrderByDescending(p => p.CreatedAt)
+            .ToList();
+
             return View(products);
         }
 
@@ -84,20 +88,6 @@ namespace Cutbitfarm.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // public IActionResult Create(Product product)
-        // {
-        //     if (!ModelState.IsValid)
-        //         return View(product);
-
-        //     product.CreatedAt = DateTime.Now;
-
-        //     _context.Products.Add(product);
-        //     _context.SaveChanges();
-
-        //     return RedirectToAction(nameof(Index));
-        // }
-
-
         // GET: Admin/Edit/5
         public IActionResult Edit(int id)
         {
@@ -107,21 +97,6 @@ namespace Cutbitfarm.Controllers
 
             return View(product);
         }
-
-        // POST: Admin/Edit/5
-        // [HttpPost]
-        // [ValidateAntiForgeryToken]
-        // public IActionResult Edit(Product product)
-        // {
-        //     if (!ModelState.IsValid)
-        //         return View(product);
-
-        //     _context.Products.Update(product);
-        //     _context.SaveChanges();
-
-        //     TempData["Success"] = "Produk berhasil diperbarui";
-        //     return RedirectToAction(nameof(Index));
-        // }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -184,60 +159,6 @@ namespace Cutbitfarm.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-
-        // [HttpPost]
-        // [ValidateAntiForgeryToken]
-        // public async Task<IActionResult> Edit(Product product, IFormFile imageFile)
-        // {
-        //     if (!ModelState.IsValid)
-        //         return View(product);
-
-        //     var productDb = await _context.Products.FindAsync(product.Id);
-        //     if (productDb == null)
-        //         return NotFound();
-
-        //     // Update field biasa
-        //     productDb.Name = product.Name;
-        //     productDb.Description = product.Description;
-        //     productDb.Price = product.Price;
-
-        //     // ===== JIKA ADA GAMBAR BARU =====
-        //     if (imageFile != null && imageFile.Length > 0)
-        //     {
-        //         // 1. Hapus file lama
-        //         if (!string.IsNullOrEmpty(productDb.ImageUrl))
-        //         {
-        //             var oldPath = Path.Combine(
-        //                 Directory.GetCurrentDirectory(),
-        //                 "wwwroot",
-        //                 productDb.ImageUrl.TrimStart('/')
-        //             );
-
-        //             if (System.IO.File.Exists(oldPath))
-        //                 System.IO.File.Delete(oldPath);
-        //         }
-
-        //         // 2. Simpan file baru
-        //         var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
-        //         Directory.CreateDirectory(uploadsFolder);
-
-        //         var fileName = Guid.NewGuid() + Path.GetExtension(imageFile.FileName);
-        //         var filePath = Path.Combine(uploadsFolder, fileName);
-
-        //         using (var stream = new FileStream(filePath, FileMode.Create))
-        //         {
-        //             await imageFile.CopyToAsync(stream);
-        //         }
-
-        //         productDb.ImageUrl = "/images/" + fileName;
-        //     }
-
-        //     _context.Update(productDb);
-        //     await _context.SaveChangesAsync();
-
-        //     TempData["Success"] = "Produk berhasil diperbarui";
-        //     return RedirectToAction(nameof(Index));
-        // }
 
 
         public IActionResult Delete(int id)
