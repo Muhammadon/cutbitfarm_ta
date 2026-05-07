@@ -11,15 +11,13 @@ namespace Cutbitfarm.Data
 
             string adminRole = "Admin";
             string adminEmail = "admin@cutbitfarm.com";
-            string adminPassword = "Admin@12345"; // nanti bisa ganti
+            string adminPassword = "Admin@12345";
 
-            // 1. Pastikan role Admin ada
             if (!await roleManager.RoleExistsAsync(adminRole))
             {
                 await roleManager.CreateAsync(new IdentityRole(adminRole));
             }
 
-            // 2. Cek apakah admin sudah ada
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
             if (adminUser == null)
             {

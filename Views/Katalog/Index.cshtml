@@ -1,0 +1,189 @@
+@model IEnumerable<Cutbitfarm.Models.Product>
+
+@{
+    ViewData["Title"] = "Kelola Katalog";
+    Layout = "_LayoutAdmin";
+}
+
+<style>
+    .product-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        box-shadow: none;
+        transition: all 0.2s ease;
+    }
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025) !important;
+    }
+    .modal-content-custom {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+    }
+    .form-control-custom {
+        padding: 0.625rem 0.875rem;
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        transition: all 0.2s ease;
+    }
+    .form-control-custom:focus {
+        border-color: #198754;
+        box-shadow: none;
+        outline: none;
+    }
+    .form-label {
+        color: #374151;
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+</style>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+    <div>
+        <h3 class="fw-bold text-dark mb-1">Kelola Katalog</h3>
+        <p class="text-secondary mb-0">Manajemen etalase produk, harga, dan informasi inventaris</p>
+    </div>
+    <button type="button" data-bs-toggle="modal" data-bs-target="#createModal" class="btn btn-success px-4 py-2 fw-bold shadow-sm rounded-3 d-inline-flex align-items-center justify-content-center">
+        <i class="bi bi-plus-lg me-2"></i> Tambah Produk Baru
+    </button>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card p-5 mb-5" style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 0.375rem;">
+        <div class="py-5 text-center">
+            <div class="mx-auto bg-light rounded-circle d-flex align-items-center justify-content-center mb-4" style="width: 120px; height: 120px; border: 1px solid #e5e7eb;">
+                <i class="bi bi-inbox text-secondary opacity-50" style="font-size: 4rem;"></i>
+            </div>
+            <h4 class="fw-bold text-dark mb-2">Katalog Masih Kosong</h4>
+            <p class="text-secondary mb-4 mx-auto" style="max-width: 500px;">Belum ada produk yang ditambahkan ke etalase. Mulai tambahkan produk pertama Anda agar pelanggan bisa melihat katalog cutbitfarm.</p>
+            <button type="button" data-bs-toggle="modal" data-bs-target="#createModal" class="btn btn-success px-4 py-2 fw-bold rounded-3 shadow-sm">
+                <i class="bi bi-plus-lg me-2"></i> Tambah Produk
+            </button>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-4 mb-5">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+                <div class="card bg-white h-100 product-card overflow-hidden d-flex flex-column">
+                    <div class="position-relative">
+                        <img src="@item.ImageUrl" class="card-img-top object-fit-cover w-100" style="height: 240px;" alt="@item.Name" />
+                        <div class="position-absolute top-0 end-0 m-3">
+                            <span class="badge bg-white text-success shadow-sm rounded-pill px-3 py-2 fw-bold border border-success border-opacity-25" style="font-size: 0.75rem;">
+                                <i class="bi bi-check-circle-fill me-1"></i> Tersedia
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h5 class="fw-bold text-dark mb-2">@item.Name</h5>
+                        <p class="text-secondary small mb-4 flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6;">@item.Description</p>
+                        
+                        <div class="d-flex align-items-center justify-content-between mt-auto pt-3 border-top border-light border-opacity-50">
+                            <h5 class="fw-bold text-success mb-0">@item.Price.ToString("C0", new System.Globalization.CultureInfo("id-ID"))</h5>
+                            <div class="d-flex gap-2">
+                                <button type="button" data-bs-toggle="modal" data-bs-target="#editModal-@item.Id" class="btn btn-light text-primary rounded-circle shadow-sm" style="width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 1px solid #e5e7eb;" title="Edit Produk">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </button>
+                                <form asp-action="DeleteConfirmed" asp-route-id="@item.Id" method="post" class="m-0 p-0" onsubmit="return confirm('Yakin ingin menghapus produk ini?');">
+                                    <button type="submit" class="btn btn-light text-danger rounded-circle shadow-sm" style="width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background-color: #fcf1f1; border: 1px solid #f8d7da;" title="Hapus Produk">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Modal -->
+            <div class="modal fade" id="editModal-@item.Id" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content modal-content-custom">
+                        <div class="modal-header border-bottom border-light">
+                            <h5 class="modal-title fw-bold text-dark">Edit Produk</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="Id" value="@item.Id" />
+                            
+                            <div class="modal-body p-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Nama Produk</label>
+                                    <input type="text" name="Name" value="@item.Name" class="form-control form-control-custom" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Deskripsi Produk</label>
+                                    <textarea name="Description" class="form-control form-control-custom" rows="4" required>@item.Description</textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Harga Jual (Rp)</label>
+                                    <input type="number" name="Price" value="@item.Price" class="form-control form-control-custom" min="0" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Gambar Saat Ini</label><br />
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl" style="width: 80px; height: 80px; border-radius: 0.25rem;" class="object-fit-cover border p-1 bg-light" />
+                                    }
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Ganti Gambar (Opsional)</label>
+                                    <input type="file" name="imageFile" class="form-control form-control-custom p-2" accept="image/*" />
+                                    <div class="form-text" style="font-size: 0.8rem;">Abaikan jika tidak ingin mengubah gambar.</div>
+                                </div>
+                            </div>
+                            <div class="modal-footer border-top border-light">
+                                <button type="button" class="btn btn-light border px-4 py-2" data-bs-dismiss="modal" style="border-radius: 0.375rem; font-weight: 500;">Batal</button>
+                                <button type="submit" class="btn btn-success px-4 py-2" style="border-radius: 0.375rem; font-weight: 500;">Simpan Perubahan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<!-- Create Modal -->
+<div class="modal fade" id="createModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-content-custom">
+            <div class="modal-header border-bottom border-light">
+                <h5 class="modal-title fw-bold text-dark">Tambah Produk Baru</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label">Nama Produk</label>
+                        <input type="text" name="Name" class="form-control form-control-custom" placeholder="Contoh: Ayam Ekor Lidi Super" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Deskripsi Produk</label>
+                        <textarea name="Description" class="form-control form-control-custom" rows="3" placeholder="Jelaskan spesifikasi produk" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Harga Jual (Rp)</label>
+                        <input type="number" name="Price" class="form-control form-control-custom" placeholder="Contoh: 150000" min="0" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Gambar Produk</label>
+                        <input type="file" name="imageFile" class="form-control form-control-custom p-2" accept="image/*" required />
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-light">
+                    <button type="button" class="btn btn-light border px-4 py-2" data-bs-dismiss="modal" style="border-radius: 0.375rem; font-weight: 500;">Batal</button>
+                    <button type="submit" class="btn btn-success px-4 py-2" style="border-radius: 0.375rem; font-weight: 500;">Simpan Produk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

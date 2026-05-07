@@ -12,22 +12,6 @@ namespace Cutbitfarm.Data
         }
 
         public DbSet<Product> Products { get; set; }
+        public DbSet<Video> Videos { get; set; }
     }
 }
-
-
-// using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-// using Microsoft.EntityFrameworkCore;
-
-// namespace Cutbitfarm.Data
-// {
-//     public class ApplicationDbContext : IdentityDbContext
-//     {
-//         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-//             : base(options)
-//         {
-//         }
-
-//         // nanti DbSet<Product> di sini
-//     }
-// }

@@ -1,49 +1,84 @@
-﻿@* Baris ini PENTING. Ini memberitahu View kalau dia akan menerima List of Product *@
 @model IEnumerable<Cutbitfarm.Models.Product>
 
 @{
     ViewData["Title"] = "Katalog Produk";
 }
 
-<div class="container my-5">
-    <h2 class="text-center mb-4">Katalog Produk Ayam Ekor Lidi</h2>
-    <p class="text-center mb-5">
-        Berikut adalah daftar produk yang tersedia terkait Ayam Ekor Lidi.
-    </p>
+<style>
+    body {
+        background-color: #f9fafb;
+    }
+    .modern-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .modern-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    }
+    .product-img {
+        height: 220px;
+        object-fit: cover;
+        border-top-left-radius: 0.375rem;
+        border-top-right-radius: 0.375rem;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    .btn-custom {
+        border-radius: 0.375rem;
+        font-weight: 500;
+        background-color: #198754;
+        border: 1px solid #198754;
+        color: white;
+        transition: all 0.2s ease;
+    }
+    .btn-custom:hover {
+        background-color: #157347;
+        border-color: #146c43;
+        color: white;
+    }
+</style>
 
-    <div class="table-responsive">
-        <table class="table table-bordered table-striped align-middle">
-            <thead class="table-primary text-center">
-                <tr>
-                    <th scope="col">Gambar</th>
-                    <th scope="col">Nama Produk</th>
-                    <th scope="col">Deskripsi</th>
-                    <th scope="col">Harga</th>
-                    <th scope="col">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @* INI ADALAH FOREACH (Looping) *@
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td class="text-center">
-                            @* Url.Content memastikan link gambar aman *@
-                            <img src="@Url.Content(item.ImageUrl)" alt="@item.Name" width="100" class="rounded">
-                        </td>
-                        <td class="fw-bold">@item.Name</td>
-                        <td>@item.Description</td>
-                        <td class="fw-bold text-primary">
-                            @* Format uang ke Rupiah otomatis *@
-                            @item.Price.ToString("C0", new System.Globalization.CultureInfo("id-ID"))
-                        </td>
-                        <td class="text-center">
-                            @* Kita kirim ID produk ke halaman order *@
-                            <a asp-action="Order" asp-route-id="@item.Id" class="btn btn-sm btn-success">Pesan</a>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark mb-2">Katalog Produk Ayam Ekor Lidi</h2>
+        <p class="text-secondary mx-auto" style="max-width: 600px;">
+            Temukan berbagai pilihan ayam ekor lidi kualitas terbaik langsung dari peternakan kami.
+        </p>
     </div>
+
+    @if (!Model.Any())
+    {
+        <div class="modern-card text-center p-5">
+            <div class="py-4">
+                <i class="bi bi-inbox text-muted opacity-50" style="font-size: 4rem;"></i>
+                <h5 class="fw-bold text-dark mt-4">Katalog Masih Kosong</h5>
+                <p class="text-secondary">Belum ada produk yang tersedia saat ini.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="modern-card h-100 d-flex flex-column">
+                        <img src="@Url.Content(item.ImageUrl)" class="w-100 product-img" alt="@item.Name">
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h6 class="fw-bold text-dark mb-2" style="font-size: 1.1rem;">@item.Name</h6>
+                            <p class="text-secondary small mb-4 flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6;">
+                                @item.Description
+                            </p>
+                            <h5 class="fw-bold text-success mb-3">@item.Price.ToString("C0", new System.Globalization.CultureInfo("id-ID"))</h5>
+                            <a asp-action="Order" asp-route-id="@item.Id" class="btn btn-custom w-100 mt-auto py-2">
+                                <i class="bi bi-cart-plus me-2"></i> Pesan Sekarang
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
 </div>
