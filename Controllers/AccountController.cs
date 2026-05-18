@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Cutbitfarm.Controllers
@@ -12,7 +12,6 @@ namespace Cutbitfarm.Controllers
             _signInManager = signInManager;
         }
 
-        // ========== Login ==========
         public IActionResult Index()
         {
             return View();
@@ -21,10 +20,13 @@ namespace Cutbitfarm.Controllers
         [HttpGet]
         public IActionResult Login()
         {
+            if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                return RedirectToAction("Index", "Admin");
+            }
             return View();
         }
 
-        // POST: /Account/Login
         [HttpPost]
         public async Task<IActionResult> Login(string email, string password)
         {
@@ -37,7 +39,7 @@ namespace Cutbitfarm.Controllers
             var result = await _signInManager.PasswordSignInAsync(
                 email,
                 password,
-                isPersistent: false,
+                isPersistent: true,
                 lockoutOnFailure: false
             );
 
@@ -50,7 +52,6 @@ namespace Cutbitfarm.Controllers
             return View();
         }
 
-        // ========== Logout ==========
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();

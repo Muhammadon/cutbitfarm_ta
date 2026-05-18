@@ -3,44 +3,150 @@
     ViewData["Title"] = "Admin Login";
 }
 
-<div class="container mt-5 mb-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5 col-lg-4">
+<style>
+    body {
+        background-color: #f9fafb;
+    }
+
+    .modern-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+    }
+    
+    .login-icon-wrapper {
+        width: 48px;
+        height: 48px;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+    }
+    
+    .form-control-custom {
+        padding: 0.625rem 0.875rem;
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        transition: all 0.2s ease;
+    }
+    
+    .form-control-custom:focus {
+        border-color: #198754;
+        box-shadow: none;
+        outline: none;
+    }
+
+    .form-label {
+        color: #374151;
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .input-group-custom .input-group-text {
+        background-color: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-right: none;
+        color: #9ca3af;
+        border-top-left-radius: 0.375rem;
+        border-bottom-left-radius: 0.375rem;
+        padding: 0.625rem 0.875rem;
+    }
+
+    .input-group-custom .form-control {
+        border-left: none;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0.375rem;
+        border-bottom-right-radius: 0.375rem;
+    }
+
+    .input-group-custom:focus-within .input-group-text,
+    .input-group-custom:focus-within .form-control {
+        border-color: #198754;
+    }
+
+    .btn-login {
+        border-radius: 0.375rem;
+        padding: 0.625rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        background-color: #198754;
+        border: 1px solid #198754;
+        color: white;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-login:hover {
+        background-color: #157347;
+        border-color: #146c43;
+        color: white;
+    }
+    
+    .alert-custom {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        background-color: #fef2f2;
+        color: #991b1b;
+        font-size: 0.875rem;
+    }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center w-100 m-0">
+        <div class="col-11 col-sm-8 col-md-6 col-lg-4 px-0">
             
-            <div class="card shadow-lg border-0 rounded-3">
-                <div class="card-header bg-success text-white text-center py-3">
-                    <h4 class="mb-0 fw-bold">Admin Login</h4>
+            <div class="modern-card p-4 p-md-5 mt-5 mb-5">
+                
+                <div class="text-center mb-4">
+                    <div class="login-icon-wrapper">
+                        <i class="bi bi-shield-lock text-success fs-4"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark mb-1" style="font-size: 1.25rem;">Selamat Datang</h4>
+                    <p class="text-secondary mb-0" style="font-size: 0.875rem;">Masuk ke sistem admin Cutbitfarm</p>
                 </div>
                 
-                <div class="card-body p-">
-                    @if (ViewBag.Error != null)
-                    {
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <i class="bi bi-exclamation-circle me-2"></i>@ViewBag.Error
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    }
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-dismissible fade show alert-custom px-3 py-2" role="alert">
+                        <i class="bi bi-exclamation-triangle me-2"></i> @ViewBag.Error
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="padding: 0.75rem; font-size: 0.75rem;"></button>
+                    </div>
+                }
 
-                    <form method="post">
-                        <div class="form-floating mb-3">
-                            <input type="email" name="email" class="form-control" id="floatingInput" placeholder="name@example.com" required>
-                            <label for="floatingInput">Email Address</label>
+                <form method="post">
+                    <div class="mb-4">
+                        <label class="form-label" for="email">Alamat Email</label>
+                        <div class="input-group input-group-custom">
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+                            <input type="email" name="email" class="form-control form-control-custom" id="email" placeholder="admin@cutbitfarm.com" required>
                         </div>
+                    </div>
 
-                        <div class="form-floating mb-3">
-                            <input type="password" name="password" class="form-control" id="floatingPassword" placeholder="Password" required>
-                            <label for="floatingPassword">Password</label>
+                    <div class="mb-4">
+                        <label class="form-label" for="password">Kata Sandi</label>
+                        <div class="input-group input-group-custom">
+                            <span class="input-group-text">
+                                <i class="bi bi-key"></i>
+                            </span>
+                            <input type="password" name="password" class="form-control form-control-custom" id="password" placeholder="••••••••" required>
                         </div>
+                    </div>
 
-                        <div class="d-grid gap-2 mt-4">
-                            <button type="submit" class="btn btn-success btn-lg fw-bold">Masuk Dashboard</button>
-                        </div>
-                    </form>
-                </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-login">
+                            Masuk Dashboard
+                        </button>
+                    </div>
+                </form>
                 
-                <div class="card-footer text-center py-3 bg-light">
-                    <small class="text-muted">Cutbitfarm System</small>
-                </div>
             </div>
 
         </div>

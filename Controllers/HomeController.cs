@@ -10,11 +10,6 @@ namespace Cutbitfarm.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly ApplicationDbContext _context;
 
-
-        // public HomeController(ILogger<HomeController> logger)
-        // {
-        //     _logger = logger;
-        // }
         public HomeController(ILogger<HomeController> logger, ApplicationDbContext context)
         {
             _logger = logger;
@@ -59,7 +54,8 @@ namespace Cutbitfarm.Controllers
 
         public IActionResult Video()
         {
-            return View();
+            var videos = _context.Videos.OrderBy(v => v.CreatedAt).ToList();
+            return View(videos);
         }
 
         public IActionResult Products()
@@ -72,11 +68,11 @@ namespace Cutbitfarm.Controllers
             return View(products);
         }
 
-        public IActionResult Order(int? id) // Perhatikan: ada parameter 'id'
+        public IActionResult Order(int? id) 
         {
             if (id == null)
             {
-                return RedirectToAction("Products"); // Kalau ga ada ID, tendang balik ke menu produk
+                return RedirectToAction("Products");
             }
 
 

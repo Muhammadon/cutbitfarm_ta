@@ -1,5 +1,9 @@
-﻿@{
+@model IEnumerable<Cutbitfarm.Models.Video>
+
+@{
     ViewData["Title"] = "Galeri Video Edukasi";
+    var featuredVideo = Model.FirstOrDefault();
+    var otherVideos = Model.Skip(1).ToList();
 }
 
 <div class="text-center py-5 bg-dark text-white rounded-bottom-4 mb-5">
@@ -9,79 +13,68 @@
 
 <div class="container mb-5">
     
-    <div class="row justify-content-center mb-5">
-        <div class="col-lg-10">
-            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
-                <div class="card-header bg-success text-white py-3">
-                    <h5 class="m-0 fw-bold"><i class="bi bi-star-fill text-warning me-2"></i> Video Unggulan</h5>
+    @if (featuredVideo != null)
+    {
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="card-header bg-success text-white py-3">
+                        <h5 class="m-0 fw-bold"><i class="bi bi-star-fill text-warning me-2"></i> Video Unggulan</h5>
+                    </div>
+                    <div class="ratio ratio-16x9">
+                        <iframe src="@featuredVideo.EmbedUrl" 
+                                title="@featuredVideo.Title" 
+                                allowfullscreen 
+                                style="border:0;"></iframe>
+                    </div>
+                    <div class="card-body p-4">
+                        <h3 class="fw-bold">@featuredVideo.Title</h3>
+                        @if(!string.IsNullOrEmpty(featuredVideo.Description))
+                        {
+                            <p class="text-muted mt-2">@featuredVideo.Description</p>
+                        }
+                    </div>
                 </div>
-                <div class="ratio ratio-16x9">
-                    <iframe src="https://www.youtube.com/embed/8PaDcZewcoQ" 
-                            title="Video Utama" 
-                            allowfullscreen 
-                            style="border:0;"></iframe>
+            </div>
+        </div>
+    }
+
+    @if (otherVideos.Any())
+    {
+        <h3 class="fw-bold mb-4 border-start border-4 border-success ps-3">Koleksi</h3>
+
+        <div class="row g-4">
+            @foreach(var video in otherVideos)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 hover-up">
+                        <div class="ratio ratio-16x9 rounded-top-4">
+                            <iframe src="@video.EmbedUrl" 
+                                    title="@video.Title" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen style="border:0;"></iframe>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="fw-bold text-success">@video.Title</h5>
+                            <p class="small text-muted mb-0">@video.Description</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="card-body p-4">
-                    <h3 class="fw-bold">TERNAK AYAM EKOR LIDI MADURA, TRAH JUARA DI INDONESIA !!</h3>
-                </div>
-            </div>
+            }
         </div>
-    </div>
-
-    <h3 class="fw-bold mb-4 border-start border-4 border-success ps-3">Koleksi</h3>
-
-    <div class="row g-4">
-    <div class="col-md-4">
-        <div class="card h-100 border-0 shadow-sm rounded-4 hover-up">
-            <div class="ratio ratio-16x9 rounded-top-4">
-                <iframe src="https://www.youtube.com/embed/NT1CGc6w6TU?rel=0" 
-                        title="Cara Memilih & Merawat" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen style="border:0;"></iframe>
-            </div>
-            <div class="card-body">
-                <h5 class="fw-bold text-success">Perawatan & Pemilihan</h5>
-                <p class="small text-muted mb-0">Panduan lengkap cara memilih bahanan ekor lidi dan perawatan dasarnya.</p>
-            </div>
+    }
+    else if(featuredVideo == null)
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-camera-video text-muted opacity-50" style="font-size: 4rem;"></i>
+            <h4 class="mt-3 fw-bold text-dark">Belum ada video</h4>
+            <p class="text-muted">Video edukasi akan segera ditambahkan oleh admin.</p>
         </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 border-0 shadow-sm rounded-4 hover-up">
-            <div class="ratio ratio-16x9 rounded-top-4">
-                <iframe src="https://www.youtube.com/embed/9zmzER8sHR0?rel=0" 
-                        title="Manajemen Pakan & Sehat" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen style="border:0;"></iframe>
-            </div>
-            <div class="card-body">
-                <h5 class="fw-bold text-success">Manajemen Pakan</h5>
-                <p class="small text-muted mb-0">Pembahasan aspek pakan dan kesehatan agar ayam tetap fit dan ekor tumbuh maksimal.</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 border-0 shadow-sm rounded-4 hover-up">
-            <div class="ratio ratio-16x9 rounded-top-4">
-                <iframe src="https://www.youtube.com/embed/cSTlAnPFaZ4?rel=0" 
-                        title="Inspirasi Kandang" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen style="border:0;"></iframe>
-            </div>
-            <div class="card-body">
-                <h5 class="fw-bold text-success">Inspirasi Kandang</h5>
-                <p class="small text-muted mb-0">Contoh kandang sederhana namun efektif untuk menjaga kualitas ekor lidi.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
+    }
 
 </div>
 
 <style>
-    /* Efek hover sedikit naik ke atas biar interaktif */
     .hover-up {
         transition: transform 0.3s;
     }

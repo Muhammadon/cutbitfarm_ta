@@ -1,94 +1,74 @@
-
-@model IEnumerable<Cutbitfarm.Models.Product>
-
 @{
-    ViewData["Title"] = "Manajemen Produk";
+    ViewData["Title"] = "Dashboard Admin";
     Layout = "_LayoutAdmin";
 }
 
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["Success"]
+<style>
+    .stat-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+</style>
+
+<div class="mb-5">
+    <h3 class="fw-bold text-dark mb-1">Dashboard Admin</h3>
+    <p class="text-secondary mb-4">Ringkasan informasi dan manajemen sistem Cutbitfarm</p>
+    
+    <!-- Welcome Banner -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5" style="background: linear-gradient(135deg, #198754 0%, #146c43 100%); min-height: 250px;">
+        <div class="card-body p-5 d-flex align-items-center">
+            <div class="text-white">
+                <h3 class="fw-bold mb-2">Selamat Datang di Admin Panel</h3>
+                <p class="mb-4 text-white-50 fs-5" style="max-width: 600px;">Kelola inventaris, tinjau pesanan, dan atur performa sistem Cutbitfarm dengan mudah melalui dashboard ini.</p>
+                <a asp-controller="Katalog" asp-action="Index" class="btn btn-light text-success fw-bold px-4 py-2 rounded-3 shadow-sm">
+                    <i class="bi bi-box-seam-fill me-2"></i> Buka Kelola Katalog
+                </a>
+            </div>
+            <div class="ms-auto d-none d-lg-block text-white opacity-25">
+                <i class="bi bi-egg-fried" style="font-size: 10rem;"></i>
+            </div>
+        </div>
     </div>
-}
 
-
-<div class="d-flex justify-content-between mb-3">
-    <h3>Manajemen Produk</h3>
-    <a asp-action="Create" class="btn btn-success">
-        <i class="bi bi-plus-circle"></i> Tambah Produk
-    </a>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="stat-card p-4 d-flex align-items-center">
+                <div class="rounded p-3 me-3 d-flex align-items-center justify-content-center shadow-sm" style="background-color: #ecfdf5; color: #10b981; width: 64px; height: 64px;">
+                    <i class="bi bi-box-seam fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="text-secondary mb-1 fw-semibold" style="font-size: 0.875rem;">Total Produk</h6>
+                    <h2 class="mb-0 fw-bold text-dark">@ViewBag.ProductCount</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card p-4 d-flex align-items-center">
+                <div class="rounded p-3 me-3 d-flex align-items-center justify-content-center shadow-sm" style="background-color: #eff6ff; color: #3b82f6; width: 64px; height: 64px;">
+                    <i class="bi bi-play-btn-fill fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="text-secondary mb-1 fw-semibold" style="font-size: 0.875rem;">Video Edukasi</h6>
+                    <h2 class="mb-0 fw-bold text-dark">@ViewBag.VideoCount</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card p-4 d-flex align-items-center">
+                <div class="rounded p-3 me-3 d-flex align-items-center justify-content-center shadow-sm" style="background-color: #fffbeb; color: #f59e0b; width: 64px; height: 64px;">
+                    <i class="bi bi-person-fill-lock fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="text-secondary mb-1 fw-semibold" style="font-size: 0.875rem;">Total Admin</h6>
+                    <h2 class="mb-0 fw-bold text-dark">@ViewBag.AdminCount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-
-<table class="table table-bordered table-striped">
-    <thead class="table-dark">
-        <tr>
-            <th>Gambar</th>
-            <th>Nama Produk</th>
-            <th>Deskripsi</th>
-            <th>Harga</th>
-            <th style="width:180px">Aksi</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td><img src="@item.ImageUrl" width="80" class="rounded shadow" alt="@item.Name" /></td>
-                <td>@item.Name</td>
-                <td>@item.Description</td>
-                <td>@item.Price.ToString("C0", new System.Globalization.CultureInfo("id-ID"))</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
-                    @* <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Hapus</a> *@
-                    <a asp-action="Delete"
-                        asp-route-id="@item.Id"
-                        class="btn btn-sm btn-danger"
-                        onclick="return confirm('Yakin ingin menghapus produk ini?')">
-                        Hapus
-                    </a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-
-@* @model IEnumerable<Cutbitfarm.Models.Product>
-
-@{
-    Layout = "_LayoutAdmin";
-    ViewData["Title"] = "Admin Dashboard";
-}
-
-<div class="container mt-5">
-    <div class="d-flex justify-content-between mb-3">
-        <h3>Manajemen Produk</h3>
-        <a asp-action="Create" class="btn btn-success">
-            <i class="bi bi-plus-circle"></i> Tambah Produk
-        </a>
-    </div>
-
-    <table class="table table-bordered">
-        <thead class="table-dark text-center">
-            <tr>
-                <th>Nama</th>
-                <th>Harga</th>
-                <th>Tanggal</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.Name</td>
-                    <td>
-                        @item.Price.ToString("C0", new System.Globalization.CultureInfo("id-ID"))
-                    </td>
-                    <td>@item.CreatedAt.ToString("dd MMM yyyy")</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div> *@
